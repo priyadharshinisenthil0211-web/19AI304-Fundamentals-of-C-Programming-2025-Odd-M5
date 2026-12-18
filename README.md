@@ -38,8 +38,46 @@
   - **Step 11.2:** Print the swapped values (affects actual parameters).
 ### Step 12: 
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+// Function declarations
+void swapv(int x, int y);        // Call by value
+void swapr(int *x, int *y);      // Call by reference
+
+int main() {
+    int a = 10, b = 20;
+
+    // Call by value demonstration
+    printf("Before swapv(): a = %d, b = %d\n", a, b);
+    swapv(a, b);
+    printf("After swapv() in main(): a = %d, b = %d\n\n", a, b);
+
+    // Call by reference demonstration
+    printf("Before swapr(): a = %d, b = %d\n", a, b);
+    swapr(&a, &b);
+    printf("After swapr() in main(): a = %d, b = %d\n", a, b);
+
+    return 0;
+}
+
+// Swaps copies of the arguments (does not affect main's variables)
+void swapv(int x, int y) {
+    int temp = x;
+    x = y;
+    y = temp;
+    printf("Inside swapv() (formal parameters): x = %d, y = %d\n", x, y);
+}
+
+// Swaps values at the memory addresses (modifies main's variables)
+void swapr(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+    printf("Inside swapr() (dereferenced values): *x = %d, *y = %d\n", *x, *y);
+}
 # Output:
+<img width="672" height="270" alt="image" src="https://github.com/user-attachments/assets/b5b72955-b833-48fd-a7a2-39e6801e0307" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -76,8 +114,44 @@
  - **Step 9.2:** Otherwise, return `fibo(x - 1) + fibo(x - 2)`.  
 ### Step 10:
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+// Recursive function declaration
+int fibo(int x);
+
+int main() {
+    int n, i;
+
+    printf("Enter a positive integer n: ");
+    scanf("%d", &n);
+
+    if (n <= 0) {
+        printf("Please enter a positive integer.\n");
+        return 1;
+    }
+
+    printf("Fibonacci series for the first %d terms:\n", n);
+    for (i = 0; i < n; i++) {
+        printf("%d ", fibo(i));
+    }
+    printf("\n");
+
+    return 0;
+}
+
+// Recursive function to return the Fibonacci number at position x
+int fibo(int x) {
+    if (x == 0) {
+        return 0;
+    } else if (x == 1) {
+        return 1;
+    } else {
+        return fibo(x - 1) + fibo(x - 2);
+    }
+}
 # Output:
+<img width="777" height="122" alt="image" src="https://github.com/user-attachments/assets/e786ed81-3d11-4aa8-9665-c137b77730e1" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -118,8 +192,45 @@ Thus, the program was implemented and executed successfully, and the required ou
   - **Step 11.4:** Recursively call `printEvenOdd(cur + 2, limit)` to print the next number.
 ### Step 12:
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+// Recursive function declaration
+void printEvenOdd(int cur, int limit);
+
+int main() {
+    int lowerLimit, upperLimit;
+
+    // Input lower and upper limits
+    printf("Enter lower limit: ");
+    scanf("%d", &lowerLimit);
+
+    printf("Enter upper limit: ");
+    scanf("%d", &upperLimit);
+
+    printf("Even/odd Numbers from %d to %d are: ", lowerLimit, upperLimit);
+    printEvenOdd(lowerLimit, upperLimit);
+    printf("\n");
+
+    return 0;
+}
+
+// Recursive function to print even or odd numbers in a given range
+void printEvenOdd(int cur, int limit) {
+    if (cur > limit) {
+        return;
+    }
+
+    if (cur == limit) {
+        printf("%d", cur);
+    } else {
+        printf("%d, ", cur);
+    }
+
+    printEvenOdd(cur + 2, limit);
+}
 # Output:
+<img width="937" height="82" alt="image" src="https://github.com/user-attachments/assets/48af7596-23d2-45c0-8f32-e8a87283b4c3" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -160,8 +271,47 @@ Thus, the program was implemented and executed successfully, and the required ou
   Call `free(ptr);` to release the memory allocated by `calloc()`.
 ### Step 11:
   Stop
-# Program:
+# Program:#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *ptr;
+    int n, i, sum = 0;
+
+    printf("Enter the number of integers: ");
+    scanf("%d", &n);
+
+    // Dynamically allocate memory for n integers using calloc()
+    ptr = (int *)calloc(n, sizeof(int));
+
+    // Check if memory allocation was successful
+    if (ptr == NULL) {
+        printf("Memory allocation failed!\n");
+        return 1;
+    }
+
+    // Read n integers from the user
+    printf("Enter %d integers:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", ptr + i);
+    }
+
+    // Compute the sum of the entered integers
+    for (i = 0; i < n; i++) {
+        sum += *(ptr + i);
+    }
+
+    // Print the sum
+    printf("Sum = %d\n", sum);
+
+    // Free the dynamically allocated memory
+    free(ptr);
+
+    return 0;
+}
 # Output:
+<img width="612" height="91" alt="image" src="https://github.com/user-attachments/assets/6f42319e-c6f6-421a-a9d4-7d86d4ae0171" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -196,7 +346,36 @@ Thus, the program was implemented and executed successfully, and the required ou
   Return to the `main()` function after displaying the array.
 ### Step 10:
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+// Function prototype
+void displayArray(int *arr, int size);
+
+int main() {
+    int arr[5];
+    int i;
+
+    printf("Enter 5 integers:\n");
+    for (i = 0; i < 5; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Array elements are:\n");
+    displayArray(arr, 5);
+
+    return 0;
+}
+
+// Function to display array elements using pointer arithmetic
+void displayArray(int *arr, int size) {
+    int i;
+    for (i = 0; i < size; i++) {
+        printf("%d ", *(arr + i));
+    }
+    printf("\n");
+}
 # Output:
+<img width="396" height="207" alt="image" src="https://github.com/user-attachments/assets/e683b1d5-4da6-4871-94ec-1437fe975fc0" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
